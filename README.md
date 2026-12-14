@@ -9,8 +9,9 @@ brew install robosled/tap/robosled
 The formula installs Robosled's prebuilt release archive for the machine (macOS on Apple silicon, Linux
 on x86_64 and arm64), with its bash, zsh and fish completions.
 
-`coreslot` is deprecated: it still installs 0.19.0, and `brew` points to `robosled`, which reads none of
-coreslot's files. The steps to move are in Robosled's
+`coreslot` is deprecated: until 2027-12-14 it still installs 0.19.0, and `brew` points to `robosled`,
+which reads none of coreslot's files. From that date Homebrew disables it: `brew install`, `reinstall`
+and `upgrade` refuse it, while an installed binary keeps running. The steps to move are in Robosled's
 [changelog](https://github.com/robosled/robosled/blob/v1.0.0/CHANGELOG.md#v100-2026-12-14).
 
 The menu bar app's cask, `coreslot-menubar`, keeps its name until the app's own release under the new
