@@ -4,6 +4,8 @@ class Coreslot < Formula
   version "0.19.0"
   license "MIT"
 
+  deprecate! date: "2026-12-14", because: "is renamed to robosled", replacement_formula: "robosled"
+
   # The release's prebuilt archives; their sha256 values are those of the release's checksums.txt.
   on_macos do
     depends_on arch: :arm64
