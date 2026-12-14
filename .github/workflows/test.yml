@@ -1,0 +1,42 @@
+name: test
+
+# Installs and tests each formula the way a user does, from this checkout, on the platforms it supports.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  formula:
+    name: robosled (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      # Taps this repository's checkout as robosled/tap.
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+      - name: Audit
+        run: brew audit --strict --online robosled/tap/robosled
+      - name: Install
+        run: brew install robosled/tap/robosled
+      - name: Test
+        run: |
+          brew test robosled/tap/robosled
+          robosled version
+          ls "$(brew --prefix)/share/zsh/site-functions/_robosled" "$(brew --prefix)/etc/bash_completion.d/robosled" \
+            "$(brew --prefix)/share/fish/vendor_completions.d/robosled.fish"
+      - name: coreslot still installs
+        run: |
+          brew install robosled/tap/coreslot 2>&1 | tee "$RUNNER_TEMP/coreslot.txt"
+          coreslot version
+          grep -q robosled "$RUNNER_TEMP/coreslot.txt"
