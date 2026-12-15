@@ -1,7 +1,8 @@
 name: test
 
-# Installs and tests the formulae the way a user does, from this checkout: on macOS (Apple silicon) and on
-# Linux, x86_64 and arm64, which are the platforms they ship archives for.
+# Installs and tests the formulae and the cask the way a user does, from this checkout: the formulae on macOS
+# (Apple silicon) and on Linux, x86_64 and arm64, which are the platforms they ship archives for; the cask on
+# macOS 26 on Apple silicon, the only platform the app runs on.
 on:
   pull_request:
   workflow_dispatch:
@@ -43,3 +44,32 @@ jobs:
           # Only deprecate! prints these: the tap's own name is in every line of brew's install output.
           grep -q -F 'has been deprecated because it is renamed to robosled' "$RUNNER_TEMP/coreslot.txt"
           grep -q -F 'brew install --formula robosled' "$RUNNER_TEMP/coreslot.txt"
+
+  cask:
+    name: robosled-menubar (macos-26)
+    runs-on: macos-26
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # main
+      - name: Audit
+        run: brew audit --strict --online --cask robosled/tap/robosled-menubar
+      - name: Install
+        run: brew install --cask robosled/tap/robosled-menubar
+      - name: Test
+        run: |
+          app=/Applications/Robosled.app
+          version="$(brew info --cask --json=v2 robosled/tap/robosled-menubar | jq -r '.casks[0].version')"
+          test "$(plutil -extract CFBundleShortVersionString raw -o - "$app/Contents/Info.plist")" = "$version"
+          codesign --verify --strict --deep "$app"
+          codesign -dv "$app" 2>&1 | grep -q -F 'TeamIdentifier=TC8A8F26GT'
+          xcrun stapler validate "$app"
+          spctl --assess --type execute -v "$app"
+      - name: coreslot-menubar still installs, and points to robosled-menubar
+        run: |
+          brew install --cask robosled/tap/coreslot-menubar 2>&1 | tee "$RUNNER_TEMP/coreslot-menubar.txt"
+          test -d /Applications/coreslot.app
+          # Only deprecate! prints these: the tap's own name is in every line of brew's install output.
+          grep -q -F 'has been deprecated because it is renamed to robosled-menubar' "$RUNNER_TEMP/coreslot-menubar.txt"
+          grep -q -F 'brew install --cask robosled-menubar' "$RUNNER_TEMP/coreslot-menubar.txt"

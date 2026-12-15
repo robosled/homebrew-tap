@@ -14,13 +14,16 @@ which reads none of coreslot's files. From that date Homebrew disables it: `brew
 and `upgrade` refuse it, while an installed binary keeps running. The steps to move are in Robosled's
 [changelog](https://github.com/robosled/robosled/blob/v1.0.0/CHANGELOG.md#v100-2026-12-14).
 
-The menu bar app's cask, `coreslot-menubar`, keeps its name until the app's own release under the new
-one:
+The menu bar app, [Robosled](https://github.com/robosled/robosled-menubar), is a cask:
 
 ```sh
-brew install --cask robosled/tap/coreslot-menubar
+brew install --cask robosled/tap/robosled-menubar
 ```
 
-It installs the app, signed and notarised, from its GitHub release, and looks for the `coreslot` binary
-in `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin` and its own `PATH`; choose another binary in
+It installs `Robosled.app`, signed and notarised, from its GitHub release, and looks for the `robosled`
+binary in `~/.local/bin`, `/opt/homebrew/bin`, `/usr/local/bin` and its own `PATH`; choose another binary in
 the app's Settings.
+
+`coreslot-menubar` is deprecated in the same way: until 2027-12-15 it still installs `coreslot.app` 0.3.1,
+and `brew` points to `robosled-menubar`. The two are separate apps with separate settings: install
+`robosled-menubar`, then `brew uninstall --cask coreslot-menubar`.

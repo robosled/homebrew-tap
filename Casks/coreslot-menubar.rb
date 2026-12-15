@@ -7,6 +7,8 @@ cask "coreslot-menubar" do
   desc "Menu bar view of what coreslot runs, queues and holds in memory"
   homepage "https://github.com/core-slot/coreslot-menubar"
 
+  deprecate! date: "2026-12-15", because: "is renamed to robosled-menubar", replacement_cask: "robosled-menubar"
+
   depends_on arch: :arm64
   depends_on macos: :tahoe
 
