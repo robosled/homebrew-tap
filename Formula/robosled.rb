@@ -1,6 +1,6 @@
 class Robosled < Formula
   desc "Memory-aware queue for the heavy commands coding agents run in parallel"
-  homepage "https://github.com/robosled/robosled"
+  homepage "https://robosled.dev"
   license "MIT"
 
   # The release's prebuilt archives; their sha256 values are those of the release's checksums.txt.
