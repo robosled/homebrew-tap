@@ -1,6 +1,6 @@
 cask "robosled-menubar" do
-  version "0.4.3"
-  sha256 "c65be7f9b956f1fa39c10d0bee01e47d8fe54d967ffca733b94d2737c441cf24"
+  version "0.5.0"
+  sha256 "35b44ef11c9bb7f921d76975eaf89a4e7ead9f4ca11fa9391f0bdc4da2b5dbb6"
 
   url "https://github.com/robosled/robosled-menubar/releases/download/v#{version}/robosled-menubar-#{version}.zip"
   name "Robosled"
