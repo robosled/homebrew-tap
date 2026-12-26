@@ -8,19 +8,19 @@ class Robosled < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/robosled/robosled/releases/download/v1.1.0/robosled_1.1.0_darwin_arm64.tar.gz"
-      sha256 "38e6b76e9460d7f776c40b69b2c60f16ee614303130cc1ca5f442e0fbdae71e4"
+      url "https://github.com/robosled/robosled/releases/download/v1.2.0/robosled_1.2.0_darwin_arm64.tar.gz"
+      sha256 "6f18d6ab482193c215d5743e503c49e134ffe599b9d25ab7b76d3fd942978e75"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/robosled/robosled/releases/download/v1.1.0/robosled_1.1.0_linux_amd64.tar.gz"
-      sha256 "65b75643c146ceb7fe4957ef22099eda6aa467e928c33d678ad0fc3e719b4813"
+      url "https://github.com/robosled/robosled/releases/download/v1.2.0/robosled_1.2.0_linux_amd64.tar.gz"
+      sha256 "caa89c2ec123c64a3bf3a6714214c397770fc3e69b44510da5bed2a8b81323b6"
     end
     on_arm do
-      url "https://github.com/robosled/robosled/releases/download/v1.1.0/robosled_1.1.0_linux_arm64.tar.gz"
-      sha256 "6967ec675c542fcec6d92dce760afdb8d84feca103a455f982370abe8e53a677"
+      url "https://github.com/robosled/robosled/releases/download/v1.2.0/robosled_1.2.0_linux_arm64.tar.gz"
+      sha256 "dd7bfce9805f6f6b834a1e03e47637e47c244885ac504f0ed16118bd5b1d37d2"
     end
   end
 
